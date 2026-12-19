@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{% assign t = site.data.translations[page.lang] %}
+{% assign home = site.data.routes.home[page.lang] %}
+{% assign experience = site.data.experiences[page.lang] | where: 'kind', page.translation_key | first %}
+<article class="service section-wrap">
+  <nav class="eyebrow"><a href="{{ home | relative_url }}#experiences">{{ t.nav_experiences }}</a> / {{ experience.title }}</nav>
+  <h1>{{ page.heading }} <em>{{ page.region }}</em></h1>
+  <p class="lead">{{ page.description }}</p>
+  <a class="button" href="#contact">{{ t.plan_cta }} <span aria-hidden="true">↗</span></a>
+  <div class="service-copy">{{ content }}</div>
+  <a class="text-link" href="{{ home | relative_url }}#experiences">← {{ t.nav_experiences }}</a>
+</article>
+{% include contact.html %}

@@ -2,5 +2,25 @@
   "home": {
     "it": "/it/",
     "en": "/en/"
+  },
+  "day": {
+    "en": "/en/guided-hiking-dolomites/",
+    "it": "/it/escursioni-guidate-dolomiti/"
+  },
+  "trek": {
+    "en": "/en/hut-to-hut-trekking-dolomites/",
+    "it": "/it/trekking-rifugi-dolomiti/"
+  },
+  "snowshoe": {
+    "en": "/en/snowshoeing-dolomites/",
+    "it": "/it/ciaspolate-dolomiti/"
+  },
+  "custom": {
+    "en": "/en/private-hiking-dolomites/",
+    "it": "/it/escursioni-private-dolomiti/"
+  },
+  "self-guided": {
+    "en": "/en/self-guided-hiking-dolomites/",
+    "it": "/it/trekking-autoguidati-dolomiti/"
   }
 }

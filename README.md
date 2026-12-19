@@ -8,7 +8,7 @@ A responsive Jekyll website for hiking, trekking, winter snowshoeing and self-gu
 - `_data/activities.json`: dated activities with Italian and English descriptions; currently empty until real outings are supplied.
 - `_data/experiences.json`: Italian (`it`) and English (`en`) walking experiences and descriptions. Review these proposed offerings before accepting bookings.
 - `_data/contact.json`: professional registration, VAT, PEC, Instagram and WhatsApp details, transcribed from the supplied public Notion contact page.
-- `_data/routes.json`: Italian and English homepage URLs.
+- `_data/routes.json`: Italian and English URLs for every indexable page. Service keys match the experience kind and the Markdown translation_key.
 - `_data/translations.json`: all Italian and English page text and SEO metadata.
 - `_includes/home.html`: shared homepage structure for both languages.
 - `_includes/contact-details.html`: professional details, email, PEC and social links in the homepage contact section.
@@ -19,9 +19,17 @@ A responsive Jekyll website for hiking, trekking, winter snowshoeing and self-gu
 - `assets/images/about.jpg`: user-supplied portrait from `IMG_0206 (2).jpeg`, optimized for the “Who I am” section. Original photo unchanged.
 - `assets/images/mountain.jpg` (previous image, no longer displayed): Dolomites photography by [Andrei R. Popescu on Unsplash](https://unsplash.com/photos/majestic-mountains-loom-above-a-dense-forest-HBsmzKuGyuI), used under the Unsplash License.
 
-No analytics or booking backend is included. Enquiries are sent to `oliviera9@gmail.com` through FormSubmit; no visitor data is stored by this Jekyll site. Fonts load from Google Fonts; the layout uses system fallbacks if unavailable.
+No analytics or booking backend is included. Enquiries are sent to `oliviera9@gmail.com` through FormSubmit; no visitor data is stored by this Jekyll site. DM Sans and Manrope are self-hosted under `assets/fonts/` with their OFL licenses. The homepage selects responsive WebP photos with JPEG fallbacks.
+
+## Search and service pages
+
+Edit the five pairs of Markdown files in `it/` and `en/`. Each page uses `_layouts/service.html` and shares the homepage contact form. The filename determines the URL. Update both language paths in `_data/routes.json` if a slug changes. The sitemap and language links use those paths. Review the example outings with Alain before publishing. Activity dates come exclusively from the calendar.
+
+For [Search Console verification](https://support.google.com/webmasters/answer/9008080), add the URL-prefix property `https://oliviera9.github.io/` and select **HTML tag**. Copy only the content value into `google_site_verification` in `_config.yml` as a quoted string. Deploy, verify ownership, then submit `sitemap.xml` and inspect a page in each language. Keep the token in place. After moving domains, verify the new property and submit the new sitemap.
 
 ## Upcoming activities
+
+The calendar is currently disabled with `calendar_enabled: false` in `_config.yml`; set it to `true` to restore the section and navigation link. Local demo previews still show it.
 
 The homepage has a calendar list at `/it/#calendar` and `/en/#calendar`, grouped by month. Maintain dates in `_data/activities.json`. Only entries with `published: true` appear. The file currently contains `[]`, so visitors see a translated invitation to arrange a walk; there are no invented scheduled activities.
 

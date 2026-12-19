@@ -1,18 +1,21 @@
 {% assign language = page.lang | default: site.lang %}{% assign t = site.data.translations[language] %}{% assign home_path = '/' | append: language | append: '/' %}
 {% assign contact_path = home_path | append: '#contact' %}
+{% if page.layout == 'service' %}{% assign contact_path = page.url | append: '#contact' %}{% endif %}
 {% assign translated_paths = site.data.routes[page.translation_key] | default: site.data.routes.home %}
 {% assign seo_title = page.title | default: t.seo_title %}{% assign seo_description = page.description | default: t.seo_description %}
 <!doctype html>
 <html lang="{{ language }}">
 <head>
   <meta charset="utf-8">
+  {% if site.google_site_verification and page.translation_key == "home" %}<meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">{% endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.noindex %}{{ t.form_thanks_seo | escape }}{% else %}{{ seo_title | escape }}{% endif %}</title>
   <meta name="description" content="{{ seo_description | escape }}">
   {% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
   <meta name="theme-color" content="#173d36">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  {% if page.translation_key == 'home' %}
+  {% if site.data.routes[page.translation_key] %}
+  {% include structured-data.html %}
   <link rel="alternate" hreflang="it" href="{{ translated_paths.it | absolute_url }}">
   <link rel="alternate" hreflang="en" href="{{ translated_paths.en | absolute_url }}">
   <link rel="alternate" hreflang="x-default" href="{{ translated_paths.it | absolute_url }}">
@@ -25,16 +28,16 @@
   <meta property="og:image" content="{{ '/assets/images/hero.jpg' | absolute_url }}">
   <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-  <script type="module" src="{{ '/assets/js/calendar.mjs' | relative_url }}"></script>
+  {% if site.calendar_enabled or site.calendar_demo %}<script type="module" src="{{ '/assets/js/calendar.mjs' | relative_url }}"></script>{% endif %}
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">{{ t.skip }}</a>
   <header class="site-header">
-    <a class="brand" href="{{ home_path | relative_url }}" aria-label="{{ t.home_label }}"><svg viewBox="0 0 58 36" aria-hidden="true"><path d="M2 32 22 5l12 17 7-10 15 20M15 15l7 5 5-7"/></svg><span>ALAIN OLIVIER<small>INTERNATIONAL MOUNTAIN LEADER</small></span></a>
+    <a class="brand" href="{{ home_path | relative_url }}" aria-label="{{ t.home_label }}">{% include brand-mark.svg %}<span>ALAIN OLIVIER<small>INTERNATIONAL MOUNTAIN LEADER</small></span></a>
     <div class="header-actions">
       <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">{{ t.menu }} <span aria-hidden="true">＋</span></button>
-      <nav id="navigation" aria-label="{{ t.nav_label }}"><a href="{{ home_path | relative_url }}#experiences">{{ t.nav_experiences }}</a><a href="{{ home_path | relative_url }}#calendar">{{ t.nav_calendar }}</a><a href="{{ home_path | relative_url }}#about">{{ t.nav_about }}</a><a href="{{ contact_path | relative_url }}" class="nav-contact">{{ t.nav_contact }} <span aria-hidden="true">↗</span></a></nav>
+      <nav id="navigation" aria-label="{{ t.nav_label }}"><a href="{{ home_path | relative_url }}#experiences">{{ t.nav_experiences }}</a>{% if site.calendar_enabled or site.calendar_demo %}<a href="{{ home_path | relative_url }}#calendar">{{ t.nav_calendar }}</a>{% endif %}<a href="{{ home_path | relative_url }}#about">{{ t.nav_about }}</a><a href="{{ contact_path | relative_url }}" class="nav-contact">{{ t.nav_contact }} <span aria-hidden="true">↗</span></a></nav>
       <div class="language-switch" role="group" aria-label="{{ t.language_label }}">
         <a href="{{ translated_paths.it | relative_url }}" lang="it" hreflang="it" aria-label="Italiano"{% if language == 'it' %} aria-current="page"{% endif %} data-language-link>IT</a><span aria-hidden="true">/</span><a href="{{ translated_paths.en | relative_url }}" lang="en" hreflang="en" aria-label="English"{% if language == 'en' %} aria-current="page"{% endif %} data-language-link>EN</a>
       </div>

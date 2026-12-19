@@ -2,7 +2,7 @@
   "en": {
     "location": "DOLOMITES, ITALY",
     "hero_title": "Take the trail.<br>Find your <em>wild.</em>",
-    "hero_description": "Hiking, trekking and snowshoeing in the Dolomites. <br>Explore the mountains in every season with Alain Olivier.",
+    "hero_description": "Explore the mountains in every season with Alain Olivier.",
     "hero_cta": "Find your next adventure",
     "hero_motto": "YOUR PACE. YOUR PATH. A DIFFERENT PERSPECTIVE.",
     "discover": "Discover more",
@@ -48,10 +48,10 @@
     "nav_experiences": "The experiences",
     "nav_about": "Your guide",
     "nav_contact": "Contact",
-    "footer_location": "International Mountain Leader · Dolomites, Italy",
-    "footer_motto": "Good days begin outside.",
+    "footer_location": "International Mountain Leader",
+    "footer_motto": "Dolomites · Italy",
     "language_label": "Choose language",
-    "seo_title": "Alain Olivier | International Mountain Leader in the Dolomites",
+    "seo_title": "Guided Hiking & Trekking in the Dolomites | Alain Olivier",
     "seo_description": "Guided hiking, hut-to-hut trekking, winter snowshoeing and self-guided itinerary planning in the Dolomites with Alain Olivier, International Mountain Leader.",
     "locale": "en_GB",
     "not_found_eyebrow": "A LITTLE OFF THE TRAIL",
@@ -121,12 +121,14 @@
       "October",
       "November",
       "December"
-    ]
+    ],
+    "hero_heading": "Guided hiking, trekking and snowshoeing in the Dolomites",
+    "areas": "I guide walks around Cortina d’Ampezzo and the Tre Cime di Lavaredo, in Val di Zoldo and Alpago, and across the Dolomiti Bellunesi and Dolomiti Friulane."
   },
   "it": {
     "location": "DOLOMITI, ITALIA",
     "hero_title": "Segui il sentiero.<br>Ritrova la <em>natura.</em>",
-    "hero_description": "Escursioni, trekking e ciaspolate nelle Dolomiti. <br>Scopri la montagna in ogni stagione con Alain Olivier.",
+    "hero_description": "Scopri la montagna in ogni stagione con Alain Olivier.",
     "hero_cta": "Trova la tua prossima avventura",
     "hero_motto": "IL TUO PASSO. IL TUO SENTIERO. UNA NUOVA PROSPETTIVA.",
     "discover": "Scopri di più",
@@ -172,10 +174,10 @@
     "nav_experiences": "Le esperienze",
     "nav_about": "Chi ti accompagna",
     "nav_contact": "Contatti",
-    "footer_location": "International Mountain Leader · Dolomiti, Italia",
-    "footer_motto": "Le belle giornate iniziano all’aperto.",
+    "footer_location": "International Mountain Leader",
+    "footer_motto": "Dolomiti · Italia",
     "language_label": "Scegli la lingua",
-    "seo_title": "Alain Olivier | Escursioni, trekking e ciaspolate nelle Dolomiti",
+    "seo_title": "Escursioni guidate e trekking nelle Dolomiti | Alain Olivier",
     "seo_description": "Escursioni guidate, trekking tra rifugi, ciaspolate invernali e supporto per itinerari self guided nelle Dolomiti con Alain Olivier, International Mountain Leader.",
     "locale": "it_IT",
     "not_found_eyebrow": "FUORI SENTIERO",
@@ -245,6 +247,8 @@
       "Ottobre",
       "Novembre",
       "Dicembre"
-    ]
+    ],
+    "hero_heading": "Escursioni guidate, trekking e ciaspolate nelle Dolomiti",
+    "areas": "Ti accompagno sui sentieri di Cortina d’Ampezzo e delle Tre Cime di Lavaredo, in Val di Zoldo e in Alpago, nelle Dolomiti Bellunesi e nelle Dolomiti Friulane."
   }
 }

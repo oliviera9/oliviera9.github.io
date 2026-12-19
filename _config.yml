@@ -3,12 +3,18 @@ name: Alain Olivier
 description: Guided hiking, trekking and snowshoeing in the Dolomites with Alain Olivier, International Mountain Leader.
 url: "https://oliviera9.github.io"
 baseurl: ""
+# Paste the Search Console HTML tag content value here for URL-prefix verification.
+google_site_verification: null
 email: "oliviera9@gmail.com"
 # FormSubmit emails enquiries after the recipient completes one-time activation.
 contact_endpoint: "https://formsubmit.co/oliviera9@gmail.com"
+# Show the upcoming activities section and navigation link.
+calendar_enabled: false
 lang: it
 timezone: Europe/Rome
 markdown: kramdown
+kramdown:
+  input: Kramdown
 permalink: pretty
 exclude:
   - Gemfile

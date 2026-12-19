@@ -1,0 +1,55 @@
+{% assign root = '/' | absolute_url %}
+{% assign canonical = page.url | absolute_url %}
+{% assign experience = site.data.experiences[language] | where: 'kind', page.translation_key | first %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ root }}#website",
+      "url": {{ root | jsonify }},
+      "name": {{ site.name | jsonify }},
+      "inLanguage": ["it", "en"],
+      "publisher": {"@id": "{{ root }}#alain"}
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ root }}#alain",
+      "name": {{ site.name | jsonify }},
+      "url": "{{ home_path | absolute_url }}#about",
+      "image": {{ '/assets/images/about.jpg' | absolute_url | jsonify }},
+      "jobTitle": {{ t.contact_profession | jsonify }},
+      "sameAs": [{{ site.data.contact.instagram | jsonify }}, "https://guidealpineveneto.it/albo/?member_id=260"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": {{ canonical | jsonify }},
+      "name": {{ seo_title | jsonify }},
+      "description": {{ seo_description | jsonify }},
+      "inLanguage": "{{ language }}",
+      "isPartOf": {"@id": "{{ root }}#website"},
+      "mainEntity": {% if experience %}{"@id": "{{ canonical }}#service"},
+      "breadcrumb": {"@id": "{{ canonical }}#breadcrumb"}{% else %}{"@id": "{{ root }}#alain"}{% endif %}
+    }{% if experience %},
+    {
+      "@type": "Service",
+      "@id": "{{ canonical }}#service",
+      "name": {{ page.heading | append: ' ' | append: page.region | jsonify }},
+      "serviceType": {{ experience.title | jsonify }},
+      "description": {{ seo_description | jsonify }},
+      "url": {{ canonical | jsonify }},
+      "provider": {"@id": "{{ root }}#alain"},
+      "areaServed": {"@type": "Place", "name": {% if language == 'it' %}"Dolomiti"{% else %}"Dolomites"{% endif %}}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ canonical }}#breadcrumb",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":{{ t.nav_experiences | jsonify }},"item":"{{ home_path | absolute_url }}#experiences"},
+        {"@type":"ListItem","position":2,"name":{{ experience.title | jsonify }},"item":{{ canonical | jsonify }}}
+      ]
+    }{% endif %}
+  ]
+}
+</script>

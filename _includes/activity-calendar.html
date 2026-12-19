@@ -21,6 +21,21 @@
         {% assign previous_month = month_key %}
       {% endif %}
       {% assign visible_count = visible_count | plus: 1 %}
+      {% unless site.calendar_demo %}
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "{{ page.url | absolute_url }}#activity-{{ activity.id }}",
+        "name": {{ copy.title | jsonify }},
+        "description": {{ copy.description | jsonify }},
+        "startDate": {{ activity.date | jsonify }},
+        "endDate": {{ last_day | jsonify }},
+        "location": {"@type": "Place", "name": {{ copy.location | jsonify }}},
+        "organizer": {"@id": "{{ '/' | absolute_url }}#alain"}
+      }
+      </script>
+      {% endunless %}
       <article class="calendar-event" data-calendar-event data-end-date="{{ last_day }}" aria-labelledby="activity-{{ activity.id }}">
         <div class="event-date"><time datetime="{{ activity.date }}"><span>{{ activity.date | date: '%d' }}</span>{{ month_name | escape }}</time>{% if activity.end_date and activity.end_date != activity.date %}<small>— <time datetime="{{ activity.end_date }}">{{ activity.end_date | date: '%d' }} {{ t.calendar_months[end_month_index] }} {{ activity.end_date | date: '%Y' }}</time></small>{% endif %}</div>
         <div class="event-details"><p class="event-status{% if activity.status == 'full' %} is-full{% endif %}">{% if activity.status == 'full' %}{{ t.calendar_full }}{% else %}{{ t.calendar_open }}{% endif %}</p><h4 id="activity-{{ activity.id }}">{{ copy.title | escape }}</h4><p>{{ copy.description | escape }}</p><dl class="event-facts"><div><dt>{{ t.calendar_location }}</dt><dd>{{ copy.location | escape }}</dd></div><div><dt>{{ t.calendar_difficulty }}</dt><dd>{{ copy.difficulty | escape }}</dd></div><div><dt>{{ t.calendar_duration }}</dt><dd>{{ copy.duration | escape }}</dd></div></dl></div>

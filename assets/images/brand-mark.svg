@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="23" fill="#173d36" stroke="none"/>
+<!-- The O retains weight at its open end and clears the mountain summit. -->
+<path fill="#ffffff" stroke="none" d="M33 110C39 102 49 90 77 78C104 67 115 55 108 43C99 10 77 1 55 6C27 11 12 43 15 70C18 98 43 116 68 113C95 111 113 90 113 66C113 61 113 55 112.056 50.212C112.014 54.389 110.111 58.436 106.741 62.208C106.5 63.5 106 64.8 106 66C106 86 91 104 68 105C47 107 28 93 26 69C23 40 34 20 54 15C73 11 92 24 99 45C103 53 95 59 74 66C42 76 10 92 15 109Z"/>
+<!-- A forest-green keyline separates the A from the O at their crossings. -->
+<path fill="#ffffff" stroke="#173d36" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill" fill-rule="evenodd" d="M16 109 29 69 34 65 39 47 44 45 55 17 69 21 74 29 78 30 109 109 88 109 79 81 40 96 33 109ZM48 76 56 37 68 29 78 48 82 66Z"/>
+<!-- The trail passes over the A and reconnects seamlessly with the O on the right. -->
+<path fill="#ffffff" stroke="none" d="M33 110C39 102 49 90 77 78C104 67 115 55 108 43L99 45C103 53 95 59 74 66C42 76 10 92 15 109Z"/>
+</svg>
