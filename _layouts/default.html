@@ -3,6 +3,8 @@
 {% if page.layout == 'service' %}{% assign contact_path = page.url | append: '#contact' %}{% endif %}
 {% assign translated_paths = site.data.routes[page.translation_key] | default: site.data.routes.home %}
 {% assign seo_title = page.title | default: t.seo_title %}{% assign seo_description = page.description | default: t.seo_description %}
+{% assign palette = site.data.appearance[site.data.appearance.season] | default: site.data.appearance.summer %}
+{% assign hero = site.data.heroes[site.data.appearance.season] | default: site.data.heroes.summer %}
 <!doctype html>
 <html lang="{{ language }}">
 <head>
@@ -12,7 +14,13 @@
   <title>{% if page.noindex %}{{ t.form_thanks_seo | escape }}{% else %}{{ seo_title | escape }}{% endif %}</title>
   <meta name="description" content="{{ seo_description | escape }}">
   {% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
-  <meta name="theme-color" content="#173d36">
+  <meta name="theme-color" content="{{ palette.primary }}">
+  <style>
+    :root {
+      {% for color in palette %}--{{ color[0] }}: {{ color[1] }};
+      {% endfor %}
+    }
+  </style>
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   {% if site.data.routes[page.translation_key] %}
   {% include structured-data.html %}
@@ -25,7 +33,8 @@
   <meta property="og:locale" content="{{ t.locale }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ '/assets/images/hero.jpg' | absolute_url }}">
+  <meta property="og:image" content="{{ hero.path | append: '.jpg' | absolute_url }}">
+  <meta property="og:image:alt" content="{{ hero.alt[language] | escape }}">
   <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   {% if site.calendar_enabled or site.calendar_demo %}<script type="module" src="{{ '/assets/js/calendar.mjs' | relative_url }}"></script>{% endif %}

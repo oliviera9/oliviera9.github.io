@@ -1,0 +1,14 @@
+summer:
+  path: /assets/images/hero
+  widths: [640, 1280, 1920, 2400]
+  height: 1350
+  alt:
+    en: Golden sunlight on rocky mountain peaks beneath a clear blue sky
+    it: Cime rocciose illuminate da una luce dorata sotto un cielo azzurro
+winter:
+  path: /assets/images/hero-winter
+  widths: [640, 1280, 1672]
+  height: 941
+  alt:
+    en: Snowy peaks in the morning light above a spruce forest and a winding trail
+    it: Cime innevate nella luce del mattino sopra un bosco di abeti e un sentiero tortuoso

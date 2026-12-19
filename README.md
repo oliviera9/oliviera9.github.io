@@ -2,6 +2,10 @@
 
 A responsive Jekyll website for hiking, trekking, winter snowshoeing and self-guided itinerary planning in the Dolomites. Published on GitHub Pages at https://oliviera9.github.io. The planned custom domain is `alainolivier.it`, which must be purchased before activation.
 
+## Seasonal colors and hero images
+
+In `_data/appearance.yml`, set `season` to `winter` or `summer` and rebuild or redeploy. The setting applies to both languages, including the homepage hero, social preview, logo and favicon. Edit the colors under each season to customize its palette. Summer is the fallback.
+
 ## Edit the site
 
 - `_config.yml`: site name, description, canonical URL and public `email`. The public email is `oliviera9@gmail.com`. `contact_endpoint` supplies the form delivery address.
@@ -15,7 +19,8 @@ A responsive Jekyll website for hiking, trekking, winter snowshoeing and self-gu
 - `it/index.html` and `en/index.html`: language entry pages.
 - `index.html`: redirects the root to Italian, preserving incoming section links.
 - `assets/css/main.css`: responsive layout and styles.
-- `assets/images/hero.jpg`: supplied by the user as `IMG_4050.jpeg`, optimized to 2400 × 1350 for the homepage hero and social preview. Original photo unchanged.
+- `assets/images/hero.jpg`: supplied by the user as `IMG_4050.jpeg`, optimized to 2400 × 1350 for the summer hero and social preview. Original photo unchanged.
+- `assets/images/hero-winter.jpg` is an AI-generated winter landscape. To replace either hero, provide a JPEG and matching WebP files named `<base>-<width>.webp`. Update `_data/heroes.yml` with the base path, ascending widths ending at the JPEG width, JPEG height, and both image descriptions.
 - `assets/images/about.jpg`: user-supplied portrait from `IMG_0206 (2).jpeg`, optimized for the “Who I am” section. Original photo unchanged.
 - `assets/images/mountain.jpg` (previous image, no longer displayed): Dolomites photography by [Andrei R. Popescu on Unsplash](https://unsplash.com/photos/majestic-mountains-loom-above-a-dense-forest-HBsmzKuGyuI), used under the Unsplash License.
 

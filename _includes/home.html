@@ -1,6 +1,10 @@
 {% assign t = site.data.translations[page.lang] %}
 <section class="hero" aria-labelledby="hero-title">
-  <picture><source type="image/webp" srcset="{% for width in (1..4) %}{% assign size = width | times: 640 | at_most: 2400 %}{{ '/assets/images/hero-' | append: size | append: '.webp' | relative_url }} {{ size }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="(max-width: 1200px) 1280px, 100vw"><img class="hero-image" src="{{ '/assets/images/hero.jpg' | relative_url }}" alt="{{ t.hero_alt }}" fetchpriority="high" width="2400" height="1350"></picture>
+  {% assign hero = site.data.heroes[site.data.appearance.season] | default: site.data.heroes.summer %}
+  <picture>
+    <source type="image/webp" srcset="{% for width in hero.widths %}{{ hero.path | append: '-' | append: width | append: '.webp' | relative_url }} {{ width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="(max-width: 1200px) 1280px, 100vw">
+    <img class="hero-image" src="{{ hero.path | append: '.jpg' | relative_url }}" alt="{{ hero.alt[page.lang] | escape }}" fetchpriority="high" width="{{ hero.widths | last }}" height="{{ hero.height }}">
+  </picture>
   <div class="hero-shade"></div>
   <div class="hero-copy"><p class="eyebrow light"><span></span> {{ t.location }}</p><p class="hero-slogan">{{ t.hero_title }}</p><h1 class="hero-description" id="hero-title">{{ t.hero_heading }}</h1><p class="hero-description">{{ t.hero_description }}</p><a class="button cream" href="#experiences">{{ t.hero_cta }}</a></div>
   <div class="hero-bottom"><span>{{ t.hero_motto }}</span><a href="#intro" aria-label="{{ t.discover }}">{{ t.scroll }} <span aria-hidden="true">↓</span></a></div>
